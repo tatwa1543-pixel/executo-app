@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 
-// 👇 UPDATED TO YOUR NGROK TUNNEL
+// 👇 THIS LINE FIXES THE NGROK BLOCK
+axios.defaults.headers.common['ngrok-skip-browser-warning'] = 'true';
+
 const API_URL = 'https://applicant-compress-excuse.ngrok-free.dev'; 
 
 function App() {
