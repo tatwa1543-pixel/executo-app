@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 
-// 👇 CHANGE THIS TO YOUR PC'S IP ADDRESS (e.g., http://192.168.1.15:8000)
-const API_URL = 'http://YOUR_PC_IP_HERE:8000'; 
+// 👇 UPDATED TO YOUR NGROK TUNNEL
+const API_URL = 'https://applicant-compress-excuse.ngrok-free.dev'; 
 
 function App() {
   const [account, setAccount] = useState('Account 1');
