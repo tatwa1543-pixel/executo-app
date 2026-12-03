@@ -9,6 +9,7 @@ const API_URL = 'https://applicant-compress-excuse.ngrok-free.dev';
 function App() {
   const [account, setAccount] = useState('Account 1');
   const [accounts, setAccounts] = useState([]);
+  const [symbols, setSymbols] = useState([]); // NEW: Store all pairs
   const [symbol, setSymbol] = useState('EURUSDm');
   const [lots, setLots] = useState('0.01');
   const [sl, setSl] = useState('20');
@@ -16,10 +17,17 @@ function App() {
   const [status, setStatus] = useState('Ready');
   const [stats, setStats] = useState(null);
 
+  // Fetch accounts on load
   useEffect(() => {
     axios.get(`${API_URL}/accounts`).then(res => setAccounts(res.data)).catch(() => {});
   }, []);
 
+  // NEW: Fetch all trading pairs on load
+  useEffect(() => {
+    axios.get(`${API_URL}/symbols`).then(res => setSymbols(res.data)).catch(() => {});
+  }, []);
+
+  // Fetch stats every 3 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       axios.get(`${API_URL}/stats?account=${account}`).then(res => setStats(res.data)).catch(() => {});
@@ -69,7 +77,12 @@ function App() {
 
       <div style={{ background: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0 2px 5px rgba(0,0,0,0.1)' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '10px', marginBottom: '20px' }}>
-          <input value={symbol} onChange={e => setSymbol(e.target.value)} placeholder="Symbol" style={inputStyle} />
+          
+          {/* NEW: Dropdown for symbols instead of text input */}
+          <select value={symbol} onChange={e => setSymbol(e.target.value)} style={inputStyle}>
+            {symbols.length > 0 ? symbols.map(s => <option key={s} value={s}>{s}</option>) : <option>Loading pairs...</option>}
+          </select>
+
           <input value={lots} onChange={e => setLots(e.target.value)} placeholder="Lots" style={inputStyle} />
           <input value={sl} onChange={e => setSl(e.target.value)} placeholder="SL (pips)" style={inputStyle} />
           <input value={tp} onChange={e => setTp(e.target.value)} placeholder="TP (pips)" style={inputStyle} />
