@@ -107,3 +107,18 @@ def get_account_stats(path=None):
         "profit": account.profit,
         "trades": trades
     }
+
+# --- NEW FUNCTION ADDED HERE ---
+def get_symbols(path=None):
+    if not connect_mt5(path):
+        return []
+    
+    symbols = mt5.symbols_get()
+    if not symbols:
+        mt5.shutdown()
+        return []
+        
+    # Get all visible symbols and sort them alphabetically
+    enabled_symbols = sorted([s.name for s in symbols if s.visible])
+    mt5.shutdown()
+    return enabled_symbols
